@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="en"><head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Cheapest SMM Panel</title>  
+    <link rel="stylesheet" href="css/all.min.css">  
+    <link href="css/css2.css" rel="stylesheet">  
+    <link rel="stylesheet" href="css/style.css">  
+</head>  
+<body>  
+    <div class="site-logo">  
+        <img class="logo-image" src="" alt="Logo">  
+    </div>  <div class="content">  
+    <div class="search-container">  
+        <i class="fas fa-search"></i>  
+        <input type="text" id="searchInput" placeholder="Search services by name, ID, or category...">  
+    </div>  
+
+    <div class="dropdown-container" id="categoryDropdownContainer">  
+        <label><i class="fas fa-tag"></i> CATEGORY</label>  
+        <div class="custom-dropdown-trigger" id="categoryTrigger">  
+            <span class="trigger-text"><i class="fas fa-folder"></i> <span id="selectedCategoryText">SELECT CATEGORY</span></span>  
+            <span class="trigger-arrow"><i class="fas fa-chevron-down"></i></span>  
+        </div>  
+        <div class="custom-dropdown-menu" id="categoryMenu"></div>  
+    </div>  
+
+    <div class="dropdown-container" id="serviceDropdownContainer">  
+        <label><i class="fas fa-cube"></i> SERVICE</label>  
+        <div class="custom-dropdown-trigger" id="serviceTrigger">  
+            <span class="trigger-text"><i class="fas fa-star"></i> <span id="selectedServiceText">select category first</span></span>  
+            <span class="trigger-arrow"><i class="fas fa-chevron-down"></i></span>  
+        </div>  
+        <div class="custom-dropdown-menu" id="serviceMenu"></div>  
+    </div>  
+
+    <div id="serviceDetailCard" class="service-detail-card hidden">  
+        <div class="service-header">  
+            <span class="service-name-large" id="detailServiceName">—</span>  
+            <span class="service-id-large" id="detailServiceId">ID —</span>  
+        </div>  
+        <div class="service-description" id="detailDescription">  
+            <span id="descriptionText"></span>  
+        </div>  
+        <div class="minmax-row">  
+            <span><i class="fas fa-arrow-down"></i> MIN <strong id="minOrder">0</strong></span>  
+            <span><i class="fas fa-arrow-up"></i> MAX <strong id="maxOrder">0</strong></span>  
+        </div>  
+    </div>  
+
+    <div id="orderBox" class="order-panel hidden">  
+        <div class="quantity-area">  
+            <div class="quantity-input-wrapper">  
+                <i class="fas fa-hashtag"></i>  
+                <input type="number" id="quantityInput" min="1" placeholder="quantity (e.g. 1000)">  
+            </div>  
+            <div class="price-tag" id="totalPrice">  
+                ₹ 0.00  
+                <small>total</small>  
+            </div>  
+        </div>  
+
+        <div class="link-row">  
+            <label><i class="fas fa-link"></i> PROFILE / POST LINK</label>  
+            <div class="link-input-wrapper">  
+                <i class="fas fa-link"></i>  
+                <input type="url" id="linkInput" placeholder="enter your profile or post link">  
+            </div>  
+            <div class="error-message" id="linkError">Please enter a valid URL (e.g., https://instagram.com/username)</div>  
+        </div>  
+
+        <button class="continue-btn" id="continueBtn">  
+            <i class="fas fa-arrow-right"></i> Continue to Payment  
+        </button>  
+
+        <div class="payment-section" id="paymentSection">  
+            <div class="qr-display" id="qrDisplay"></div>  
+            <div class="utr-input-wrapper">  
+                <i class="fas fa-qrcode"></i>  
+                <input type="text" id="utrInput" placeholder="Enter UTR / Transaction ID">  
+            </div>  
+            <button class="submit-btn" id="submitUtrBtn">  
+                <i class="fab fa-whatsapp"></i> Submit &amp; Order  
+            </button>  
+        </div>  
+    </div>  
+</div>  
+
+<div class="disclaimer-section">  
+    <div class="disclaimer-title">  
+        <i class="fas fa-exclamation-triangle"></i> IMPORTANT GUIDELINES  
+    </div>  
+    <div class="disclaimer-block">  
+        <div class="disclaimer-subtitle">  
+            <i class="fas fa-users"></i> Before ordering Instagram Followers  
+        </div>  
+        <div class="disclaimer-note">  
+            Make sure your Instagram account is <strong>public</strong> and the <strong>"Flagged for Review"</strong> option is turned off.  
+        </div>  
+        <div class="steps">  
+            <p><span class="step-number">❗️</span> HOW TO TURN OFF "FLAGGED FOR REVIEW"</p>  
+            <p><span class="step-number">1.</span> Go to Instagram Settings</p>  
+            <p><span class="step-number">2.</span> Select Invite and Follow Friends</p>  
+            <p><span class="step-number">3.</span> Disable Flagged for Review</p>  
+        </div>  
+        <ul class="disclaimer-list">  
+            <li><i class="fas fa-times-circle warning-icon"></i> No refund after the order is placed</li>  
+            <li><i class="fas fa-times-circle warning-icon"></i> No refill if the profile is made private or the username is changed</li>  
+        </ul>  
+    </div>  
+    <div class="disclaimer-block">  
+        <div class="disclaimer-subtitle">  
+            <i class="fas fa-video"></i> Before ordering Instagram Reel/Post views or likes  
+        </div>  
+        <div class="disclaimer-note">  
+            Make sure <strong>all accounts in the collab are public</strong>. Your account must also be public.  
+        </div>  
+        <p style="margin: 0.8rem 0; color: #dddddd;">  
+            If any account is private, the order cannot be completed and <strong>no refund will be provided</strong>.  
+        </p>  
+        <div class="disclaimer-note" style="border-left-color: #9ed9b5;">  
+            <i class="fas fa-info-circle"></i> Please remove private collab accounts before ordering these services.  
+        </div>  
+    </div>  
+</div>  
+
+<div class="disclaimer-section" style="margin-top: 2rem;" id="multiLangTutorial">  
+    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.5rem;">  
+        <div class="disclaimer-title" style="margin-bottom: 0;">  
+            <i class="fas fa-graduation-cap"></i> HOW TO USE THIS WEBSITE  
+        </div>  
+        <div style="display: flex; gap: 0.5rem;">  
+            <span class="lang-pill active-lang" data-lang="ml" style="background: #2f3a4b; padding: 0.3rem 1rem; border-radius: 40px; font-size: 0.9rem; font-weight: 600; cursor: pointer; border: 1px solid #4f5e7a;" onclick="switchTutorialLang('ml')">🇮🇳 മലയാളം</span>  
+            <span class="lang-pill" data-lang="en" style="background: #1b222d; padding: 0.3rem 1rem; border-radius: 40px; font-size: 0.9rem; font-weight: 500; cursor: pointer; border: 1px solid #3a455b;" onclick="switchTutorialLang('en')">🇬🇧 English</span>  
+            <span class="lang-pill" data-lang="hi" style="background: #1b222d; padding: 0.3rem 1rem; border-radius: 40px; font-size: 0.9rem; font-weight: 500; cursor: pointer; border: 1px solid #3a455b;" onclick="switchTutorialLang('hi')">🇮🇳 हिन्दी</span>  
+        </div>  
+    </div>  
+
+    <div class="disclaimer-block tutorial-steps" id="tutorialContentBlock">  
+        <div style="min-height: 200px; color: #b7c3e0;" id="tutorialDynamicContent"></div>  
+    </div>  
+</div>  
+
+<div class="bottom-nav">  
+    <div class="nav-container">  
+        <a href="/refill" class="nav-btn refill">  
+            <i class="fas fa-sync-alt"></i> Refill  
+        </a>  
+        <a href="/status" class="nav-btn status">  
+            <i class="fas fa-chart-line"></i> Status  
+        </a>  
+    </div>  
+</div>  
+
+<script src="js/config.js"></script>  
+<script>  
+    (function() {  
+        const mlSteps = [  
+            "1️⃣ Select Category 👉🏻 First, category choose cheyyuka (Example: Instagram Followers, Likes, Views, etc.)",  
+            "2️⃣ Choose Service 👉🏻 Category select cheyth kazhinjal, available services il ninn ningalkk ishtapetta oru service choose cheyyuka.",  
+            "3️⃣ Enter Quantity 👉🏻 Ningalk vendunna quantity (example: 1000) enter cheyyuka.",  
+            "4️⃣ Enter Profile / Post / Reel Link 👉🏻 Correct link paste cheyyanam. Example: Profile link · Post link · Reel link ⚠️ Link correct aayirikanam, illenkil order work cheyyilla.",  
+            "5️⃣ Click on “Continue to Payment” 👉🏻 Continue to payment button click cheyyuka.",  
+            "6️⃣ Send Payment to Given QR Code 👉🏻 Screen il kaanikunna QR code scan cheyth payment ayakkuka.",  
+            "7️⃣ Submit UTR / Transaction ID 👉🏻 Payment kazhinjal, UTR number / Transaction ID copy cheyth site il paste cheyyuka.",  
+            "8️⃣ Click on “Submit & Order” 👉🏻 Ella details correct aanenkil Submit & Order click cheyyuka.",  
+            "9️⃣ Send Automatically Entered Message to Admin 👉🏻 Site automatic ayi generate cheyyunna message admin inu send cheyyuka (WhatsApp).",  
+            "🔟 Done 🎉 👉🏻 Order successfully place aayi. Now wait for service to start.",  
+            "⚠️ Important Reminders: Account public aayirikanam (especially Instagram). Link correct aanennu double check cheyyuka."  
+        ];  
+
+        const enSteps = [  
+            "1️⃣ Select Category 👉🏻 First, choose a category (Example: Instagram Followers, Likes, Views, etc.)",  
+            "2️⃣ Choose Service 👉🏻 After selecting the category, choose the service you prefer from the available services.",  
+            "3️⃣ Enter Quantity 👉🏻 Enter the quantity you want (Example: 1000).",  
+            "4️⃣ Enter Profile / Post / Reel Link 👉🏻 Paste the correct link. Example: Profile link · Post link · Reel link ⚠️ The link must be correct, otherwise the order will not work.",  
+            "5️⃣ Click on “Continue to Payment” 👉🏻 Click the Continue to Payment button.",  
+            "6️⃣ Send Payment to the Given QR Code 👉🏻 Scan the QR code shown on the screen and send the payment.",  
+            "7️⃣ Submit UTR / Transaction ID 👉🏻 After completing the payment, copy the UTR number / Transaction ID and paste it on the site.",  
+            "8️⃣ Click on “Submit & Order” 👉🏻 If all the details are correct, click Submit & Order.",  
+            "9️⃣ Send Automatically Generated Message to Admin 👉🏻 Send the message automatically generated by the site to the admin (via WhatsApp).",  
+            "🔟 Done 🎉 👉🏻 Your order has been successfully placed. Now wait for the service to start.",  
+            "⚠️ Important Reminders: Your account must be public (especially for Instagram). Double-check the link before placing the order."  
+        ];  
+
+        const hiSteps = [  
+            "1️⃣ कैटेगरी चुनें 👉🏻 सबसे पहले एक कैटेगरी चुनें (जैसे: Instagram Followers, Likes, Views आदि)।",  
+            "2️⃣ सर्विस चुनें 👉🏻 कैटेगरी चुनने के बाद उपलब्ध सर्विसेज़ में से अपनी पसंद की सर्विस चुनें।",  
+            "3️⃣ क्वांटिटी दर्ज करें 👉🏻 आपको जितनी क्वांटिटी चाहिए (उदाहरण: 1000) वह दर्ज करें।",  
+            "4️⃣ प्रोफाइल / पोस्ट / रील लिंक डालें 👉🏻 सही लिंक पेस्ट करें। उदाहरण: Profile link · Post link · Reel link ⚠️ लिंक सही होना चाहिए, नहीं तो ऑर्डर काम नहीं करेगा।",  
+            "5️⃣ “Continue to Payment” पर क्लिक करें 👉🏻 Continue to Payment बटन पर क्लिक करें।",  
+            "6️⃣ दिए गए QR Code पर पेमेंट भेजें 👉🏻 स्क्रीन पर दिख रहे QR code को स्कैन करके पेमेंट भेजें।",  
+            "7️⃣ UTR / Transaction ID सबमिट करें 👉🏻 पेमेंट करने के बाद UTR नंबर / Transaction ID कॉपी करके वेबसाइट में पेस्ट करें।",  
+            "8️⃣ “Submit & Order” पर क्लिक करें 👉🏻 अगर सभी डिटेल्स सही हैं तो Submit & Order पर क्लिक करें।",  
+            "9️⃣ ऑटोमैटिक जनरेटेड मैसेज एडमिन को भेजें 👉🏻 वेबसाइट द्वारा ऑटोमैटिक जनरेट किया गया मैसेज WhatsApp पर एडमिन को भेजें।",  
+            "🔟 हो गया 🎉 👉🏻 आपका ऑर्डर सफलतापूर्वक प्लेस हो गया है। अब सर्विस शुरू होने का इंतजार करें।",  
+            "⚠️ महत्वपूर्ण याद दिलाने वाली बातें: आपका अकाउंट public होना चाहिए (खासकर Instagram)। ऑर्डर करने से पहले लिंक दोबारा चेक करें।"  
+        ];  
+
+        function renderLang(lang) {  
+            const container = document.getElementById('tutorialDynamicContent');  
+            if (!container) return;  
+              
+            let steps;  
+            if (lang === 'en') steps = enSteps;  
+            else if (lang === 'hi') steps = hiSteps;  
+            else steps = mlSteps;  
+
+            let html = '<div style="display: flex; flex-direction: column; gap: 0.8rem;">';  
+            for (let i = 0; i < steps.length; i++) {  
+                if (i === steps.length - 1) {  
+                    html += `<div style="margin-top: 1rem; background: linear-gradient(145deg, #1e2633, #232b38); padding: 1rem 1.2rem; border-radius: 16px; border-left: 4px solid #ffaa33; box-shadow: 0 8px 16px rgba(0,0,0,0.3);"><span style="font-weight:700; color: #ffaa33; margin-right: 8px;">⚠️</span> <span style="color: #f0f0f0;">${steps[i]}</span></div>`;  
+                } else {  
+                    html += `<div style="display: flex; align-items: flex-start; gap: 12px; padding: 0.5rem 0.5rem 0.5rem 0; border-bottom: 1px dashed #334155;"><span style="font-weight:700; min-width: 32px; color: #8ab4f8;">${steps[i].split(' ')[0]}</span><span style="color: #e2e8f0; line-height: 1.5;">${steps[i].substring(steps[i].indexOf(' ')+1)}</span></div>`;  
+                }  
+            }  
+            html += '</div>';  
+            container.innerHTML = html;  
+
+            document.querySelectorAll('.lang-pill').forEach(pill => {  
+                const pillLang = pill.getAttribute('data-lang');  
+                if (pillLang === lang) {  
+                    pill.style.background = '#2f3a4b';  
+                    pill.style.fontWeight = '600';  
+                    pill.style.border = '1px solid #4f5e7a';  
+                    pill.style.boxShadow = '0 2px 8px rgba(79, 94, 122, 0.4)';  
+                } else {  
+                    pill.style.background = '#1b222d';  
+                    pill.style.fontWeight = '500';  
+                    pill.style.border = '1px solid #3a455b';  
+                    pill.style.boxShadow = 'none';  
+                }  
+            });  
+        }  
+
+        window.switchTutorialLang = function(lang) {  
+            renderLang(lang);  
+        };  
+
+        renderLang('ml');  
+
+        if (window.APP_CONFIG) {  
+            document.title = window.APP_CONFIG.SITE_NAME + " · Cheapest SMM Panel";  
+              
+            const favicon = document.querySelector('link[rel="icon"]');  
+            if (favicon) {  
+                favicon.href = window.APP_CONFIG.FAVICON_URL;  
+            } else {  
+                const newFavicon = document.createElement('link');  
+                newFavicon.rel = 'icon';  
+                newFavicon.type = 'image/jpeg';  
+                newFavicon.href = window.APP_CONFIG.FAVICON_URL;  
+                document.head.appendChild(newFavicon);  
+            }  
+              
+            const logo = document.querySelector('.logo-image');  
+            if (logo) {  
+                logo.src = window.APP_CONFIG.LOGO_URL;  
+                logo.alt = window.APP_CONFIG.SITE_NAME + " Logo";  
+            }  
+              
+            const metaDesc = document.querySelector('meta[name="description"]');  
+            if (metaDesc) {  
+                metaDesc.content = window.APP_CONFIG.SITE_DESCRIPTION;  
+            } else {  
+                const newMetaDesc = document.createElement('meta');  
+                newMetaDesc.name = 'description';  
+                newMetaDesc.content = window.APP_CONFIG.SITE_DESCRIPTION;  
+                document.head.appendChild(newMetaDesc);  
+            }  
+              
+            const metaKeywords = document.querySelector('meta[name="keywords"]');  
+            if (metaKeywords) {  
+                metaKeywords.content = window.APP_CONFIG.SITE_KEYWORDS;  
+            } else {  
+                const newMetaKeywords = document.createElement('meta');  
+                newMetaKeywords.name = 'keywords';  
+                newMetaKeywords.content = window.APP_CONFIG.SITE_KEYWORDS;  
+                document.head.appendChild(newMetaKeywords);  
+            }  
+        }  
+    })();  
+</script>  
+<script src="js/script.js"></script>
+
+  
+ 
+</body></html>
